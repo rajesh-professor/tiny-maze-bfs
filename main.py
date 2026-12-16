@@ -7,7 +7,8 @@ from collections import Counter, defaultdict, deque
 for argv in glob.glob("/input/*"):
     sys.stdout = open(argv.replace("in", "out"), "a")
     for line in re.findall(r"\n\D+", open(argv).read()):
-        dist = list(map("S#\n".find, line)) + [0] * (width := line.find("\n", 1))
+        width = line.find("\n", 1)
+        dist = defaultdict(int, enumerate(map("S#\n".find, line)))
         queue = deque([line.find("S")])
         while queue:
             node = queue.popleft()
