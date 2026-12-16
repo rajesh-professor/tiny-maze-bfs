@@ -1,6 +1,18 @@
-import os,re
-n,=os.listdir('/input');o=open('/output/'+n[:-2]+'out','w')
-for b in re.split(r'\d.*',open('/input/'+n).read())[2:]:
- w=b.find('\n',1);O={i for i,c in enumerate(b)if'#'<c};F={b.find('S')};d=0
- while F and{b.find('E')}-F:O-=F;F={p+k for p in F for k in(1,-1,w,-w)}&O;d+=1
- print(F and d or-1,file=o)
+import glob
+import math
+import os
+import re
+import sys
+from collections import Counter, defaultdict, deque
+for argv in glob.glob("/input/*"):
+    sys.stdout = open(argv.replace("in", "out"), "a")
+    for line in re.findall(r"\n\D+", open(argv).read()):
+        dist = list(map("S#\n".find, line)) + [0] * (width := line.find("\n", 1))
+        queue = deque([line.find("S")])
+        while queue:
+            node = queue.popleft()
+            for nxt in node + 1, node - 1, node + width, node - width:
+                if dist[nxt] == -1:
+                    dist[nxt] = dist[node] + 1
+                    queue.append(nxt)
+        print(dist[line.find("E")])
